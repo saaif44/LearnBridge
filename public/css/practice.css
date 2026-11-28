@@ -1,0 +1,104 @@
+/* ==========================================================
+   Handwriting practice screen
+   ========================================================== */
+
+.practice-wrap { padding: 28px 0 60px; }
+.practice-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.practice-top h1 { font-size: 1.5rem; margin-bottom: 2px; }
+.practice-top .meta { color: var(--muted); font-size: .88rem; }
+
+.streak-box { display: flex; gap: 10px; }
+.streak-box div { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px 14px; text-align: center; min-width: 86px; }
+.streak-box strong { display: block; font-size: 1.25rem; color: var(--orange-dark); font-family: 'Poppins', var(--font); line-height: 1.2; }
+.streak-box span { font-size: .72rem; color: var(--muted); }
+
+.instructions { background: var(--orange-soft); border-left: 4px solid var(--orange); border-radius: 8px; padding: 10px 14px; font-size: .92rem; margin-bottom: 16px; }
+
+/* Mode tabs */
+.modes { display: inline-flex; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 4px; gap: 4px; flex-wrap: wrap; }
+.modes button {
+    border: 0; background: transparent; padding: 9px 16px; border-radius: 9px; font: inherit; font-weight: 600;
+    font-size: .9rem; color: var(--muted); cursor: pointer;
+}
+.modes button.on { background: var(--navy); color: #fff; }
+.mode-hint { font-size: .85rem; color: var(--muted); margin: 8px 0 14px; min-height: 1.3em; }
+
+/* Item picker (letters / words in this sheet) */
+.items-bar { display: flex; gap: 6px; overflow-x: auto; padding: 4px 2px 10px; margin-bottom: 8px; scrollbar-width: thin; }
+.items-bar button {
+    flex: 0 0 auto; min-width: 46px; height: 46px; padding: 0 12px; border-radius: 10px; border: 1.5px solid var(--line);
+    background: #fff; font: inherit; font-size: 1.15rem; font-weight: 600; color: var(--navy); cursor: pointer;
+}
+.items-bar button.on { border-color: var(--orange); background: var(--orange-soft); }
+.items-bar button.done::after { content: '✓'; font-size: .7rem; color: var(--green); margin-left: 4px; vertical-align: super; }
+
+/* Toolbar */
+.toolbar {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; background: #fff; border: 1px solid var(--line);
+    border-radius: 14px 14px 0 0; padding: 10px 14px; border-bottom: 0;
+}
+.tool-group { display: flex; align-items: center; gap: 6px; }
+.tool-group + .tool-group { border-left: 1px solid var(--line); padding-left: 14px; }
+.swatch { width: 28px; height: 28px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1.5px var(--line); cursor: pointer; padding: 0; }
+.swatch.on { box-shadow: 0 0 0 2.5px var(--navy); }
+.tool-btn {
+    display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--line); background: #fff; border-radius: 9px;
+    padding: 7px 11px; font: inherit; font-size: .85rem; font-weight: 600; color: var(--ink); cursor: pointer;
+}
+.tool-btn:hover { border-color: var(--navy); }
+.tool-btn.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+.tool-btn svg { width: 16px; height: 16px; }
+.size-range { width: 90px; accent-color: var(--orange); }
+.toolbar .spacer { flex: 1; }
+
+/* Reference text for copy mode */
+.reference {
+    display: none; background: #fff; border: 1px solid var(--line); border-bottom: 0; padding: 14px 18px; text-align: center;
+    font-size: 2.2rem; font-weight: 600; color: var(--navy); letter-spacing: 2px;
+}
+.reference small { display: block; font-size: .75rem; color: var(--muted); letter-spacing: 0; font-weight: 500; }
+.board-wrap.copy .reference { display: block; }
+
+/* Writing board: guide canvas underneath, ink canvas on top */
+.board {
+    position: relative; background: #fffef9; border: 1px solid var(--line); border-radius: 0 0 14px 14px; overflow: hidden;
+    box-shadow: inset 0 0 0 1px #fff;
+}
+.board canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.board canvas.ink { touch-action: none; cursor: crosshair; }
+.board.erasing canvas.ink { cursor: cell; }
+
+/* Result after "Check my writing" */
+.result {
+    display: none; margin-top: 16px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px;
+    align-items: center; gap: 20px; flex-wrap: wrap;
+}
+.result.show { display: flex; }
+.score-ring {
+    --p: 0; width: 86px; height: 86px; border-radius: 50%; flex: 0 0 86px;
+    background: conic-gradient(var(--orange) calc(var(--p) * 1%), #eef2f7 0);
+    display: flex; align-items: center; justify-content: center;
+}
+.score-ring span { width: 66px; height: 66px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.3rem; color: var(--navy); font-family: 'Poppins', var(--font); }
+.stars { color: var(--orange); font-size: 1.3rem; letter-spacing: 2px; }
+.result .detail { font-size: .85rem; color: var(--muted); }
+.result h4 { margin-bottom: 2px; }
+
+.bottom-actions { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.bottom-actions .left, .bottom-actions .right { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Focus mode hides everything except the board - good for small children */
+body.focus .topbar, body.focus .site-header, body.focus .site-footer, body.focus .practice-top .meta,
+body.focus .crumbs-line, body.focus .instructions { display: none; }
+body.focus .practice-wrap { padding-top: 12px; }
+
+.custom-form { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+.custom-form .input { flex: 1; min-width: 220px; }
+
+@media (max-width: 760px) {
+    .tool-group + .tool-group { border-left: 0; padding-left: 0; }
+    .toolbar .spacer { display: none; }
+    .reference { font-size: 1.6rem; }
+    .tool-btn .lbl { display: none; }
+    .streak-box div { min-width: 70px; padding: 6px 8px; }
+}
