@@ -16,58 +16,147 @@ Everything is managed from a password-protected admin dashboard.
 - [Presentation slides](docs/LearnBridge_Presentation.pptx)
 - [Database dump](database/learnbridge.sql)
 
-## Requirements
+## Setup on your own computer
 
-| Software | Version |
-|---|---|
-| PHP | 8.2 or newer (XAMPP 8.2 is fine) |
-| Composer | 2.x |
-| MySQL / MariaDB | 5.7+ / 10.4+ (comes with XAMPP) |
-| Browser | Chrome, Edge or Firefox (latest) |
+Pick **Option A (SQLite)** if you just want it running in two minutes. It needs no database server.
+Use **Option B (MySQL / XAMPP)** if you want the same setup as the project report.
 
-No Node.js / npm is needed. The CSS and JavaScript are plain files in `public/`, and the fonts are
-self-hosted, so the site works fully offline on localhost.
-
-## Setup (Windows + XAMPP)
-
-1. Start **Apache** and **MySQL** from the XAMPP control panel.
-2. Open phpMyAdmin → create a database named **`learnbridge`** (collation `utf8mb4_unicode_ci`).
-3. Open a terminal inside the project folder and run:
-
-```bash
-composer install
-copy .env.example .env          # on Linux/Mac: cp .env.example .env
-php artisan key:generate
-php artisan migrate --seed      # creates all tables + demo data
-php artisan serve
-```
-
-4. Visit **http://127.0.0.1:8000**
-
-> **No internet at the venue?** Skip `composer install` — the `vendor` folder is already included in
-> the submission zip. Alternatively import `database/learnbridge.sql` in phpMyAdmin instead of running
-> `migrate --seed`.
-
-### Demo logins
+Demo logins after setup:
 
 | Role | Email | Password |
 |---|---|---|
 | Admin | admin@learnbridge.com | admin123 |
 | Staff | staff@learnbridge.com | staff123 |
 
-Admin dashboard: **http://127.0.0.1:8000/admin**
+Website: **http://127.0.0.1:8000**  ·  Admin dashboard: **http://127.0.0.1:8000/admin**
 
-### Reset the demo data at any time
+---
 
-```bash
-php artisan migrate:fresh --seed
-```
+### macOS
 
-### Run the automated tests
+**1. Install the tools (once).** Open Terminal and run:
 
 ```bash
-php artisan test
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"   # skip if you already have Homebrew
+brew install php composer git
+php -v          # must show 8.2 or newer
 ```
+
+**2. Get the project.**
+
+```bash
+git clone https://github.com/saaif44/LearnBridge.git
+cd LearnBridge
+composer install
+```
+
+**3A. Option A – SQLite (easiest).**
+
+```bash
+cp .env.sqlite.example .env
+touch database/database.sqlite
+php artisan key:generate
+php artisan migrate --seed
+php artisan serve
+```
+
+**3B. Option B – MySQL.** Start MySQL (`brew install mysql && brew services start mysql`, or XAMPP/MAMP), create an empty database named `learnbridge`, then:
+
+```bash
+cp .env.example .env              # edit DB_USERNAME / DB_PASSWORD in .env if yours are different
+php artisan key:generate
+php artisan migrate --seed
+php artisan serve
+```
+
+Open http://127.0.0.1:8000. Press **Ctrl + C** in Terminal to stop the server.
+
+---
+
+### Windows 10 / 11
+
+**1. Install the tools (once).**
+
+1. **XAMPP** with PHP 8.2 or newer: https://www.apachefriends.org (install to `C:\xampp`)
+2. **Composer**: https://getcomposer.org/Composer-Setup.exe (when it asks for PHP, choose `C:\xampp\php\php.exe`)
+3. **Git**: https://git-scm.com/download/win
+
+Then open **PowerShell** (or Command Prompt) and check:
+
+```powershell
+php -v
+composer -V
+git --version
+```
+
+If `composer install` later complains about a missing extension, open `C:\xampp\php\php.ini`, remove the `;` at the start of these lines, save, and reopen PowerShell:
+
+```ini
+extension=fileinfo
+extension=gd
+extension=zip
+extension=pdo_sqlite
+extension=sqlite3
+```
+
+**2. Get the project.**
+
+```powershell
+git clone https://github.com/saaif44/LearnBridge.git
+cd LearnBridge
+composer install
+```
+
+**3A. Option A – SQLite (easiest).**
+
+```powershell
+copy .env.sqlite.example .env
+type nul > database\database.sqlite
+php artisan key:generate
+php artisan migrate --seed
+php artisan serve
+```
+
+**3B. Option B – MySQL with XAMPP.**
+
+1. Open the XAMPP Control Panel and **Start** Apache and MySQL.
+2. Go to http://localhost/phpmyadmin → **New** → database name `learnbridge` → collation `utf8mb4_unicode_ci` → **Create**.
+
+```powershell
+copy .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+php artisan serve
+```
+
+(XAMPP uses user `root` with an empty password, which is already set in `.env.example`.)
+Instead of `migrate --seed` you can also import `database/learnbridge.sql` in phpMyAdmin.
+
+Open http://127.0.0.1:8000. Press **Ctrl + C** in PowerShell to stop the server.
+
+---
+
+### Everyday commands
+
+```bash
+php artisan serve                  # start the website
+php artisan migrate:fresh --seed   # reset everything back to the demo data
+php artisan test                   # run the automated tests
+git pull                           # get the latest changes from GitHub
+```
+
+### Common problems
+
+| Problem | Fix |
+|---|---|
+| `php` or `composer` is not recognized | Close and reopen the terminal after installing. On Windows, add `C:\xampp\php` to PATH. |
+| `Your PHP version does not satisfy...` | Install PHP 8.2 or newer. |
+| `could not find driver` | Enable `pdo_sqlite` (Option A) or `pdo_mysql` (Option B) in php.ini. |
+| `Access denied for user 'root'` | Put your MySQL username and password in `.env`. |
+| `Unknown database 'learnbridge'` | Create the database in phpMyAdmin first, or use Option A. |
+| `No application encryption key` | Run `php artisan key:generate`. |
+| Port 8000 already in use | `php artisan serve --port=8080` and open http://127.0.0.1:8080 |
+| Page shows old data | `php artisan migrate:fresh --seed` |
 
 ---
 
